@@ -22,6 +22,24 @@
       "revId": "e620e0b4872e810b8f9d28a4220d5db698ddf1a8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad1308d_79e18831",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2016-07-15T23:17:27Z",
+      "side": 1,
+      "message": "It just means no one outside this file can reference this configuration.",
+      "parentUuid": "1a30eccc_47fa0eae",
+      "revId": "e620e0b4872e810b8f9d28a4220d5db698ddf1a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
