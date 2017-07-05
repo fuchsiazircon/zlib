@@ -39,17 +39,7 @@ config("zlib_warnings") {
   cflags = [ "-Wno-implicit-function-declaration" ]
 }
 
-group("zlib") {
-  public_configs = [ ":zlib_config" ]
-
-  public_deps = [
-    ":z_lib($shared_toolchain)",
-  ]
-}
-
-shared_library("z_lib") {
-  visibility = [ ":*" ]
-
+fuchsia_shared_library("zlib") {
   output_name = "z"
 
   sources = [
@@ -97,19 +87,7 @@ config("minizip_warnings") {
   }
 }
 
-group("minizip") {
-  public_configs = [ ":zlib_config" ]
-
-  public_deps = [
-    ":minizip_lib($shared_toolchain)",
-  ]
-}
-
-shared_library("minizip_lib") {
-  visibility = [ ":*" ]
-
-  output_name = "minizip"
-
+fuchsia_shared_library("minizip") {
   sources = [
     "contrib/minizip/crypt.h",
     "contrib/minizip/ioapi.c",
