@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d3b152_f2f1abe0",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-07-05T20:44:16Z",
+      "side": 1,
+      "message": "You can combine z_lib and z targets now that you\u0027re using the template.  (Same for minizip)",
+      "revId": "8138b4144023420d3c4cc7f8dff224c59ecbb366",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
