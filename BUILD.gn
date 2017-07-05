@@ -43,11 +43,11 @@ group("zlib") {
   public_configs = [ ":zlib_config" ]
 
   public_deps = [
-    ":z_lib($shared_toolchain)",
+    ":z_lib",
   ]
 }
 
-shared_library("z_lib") {
+fuchsia_shared_library("z_lib") {
   visibility = [ ":*" ]
 
   output_name = "z"
@@ -101,11 +101,11 @@ group("minizip") {
   public_configs = [ ":zlib_config" ]
 
   public_deps = [
-    ":minizip_lib($shared_toolchain)",
+    ":minizip_lib",
   ]
 }
 
-shared_library("minizip_lib") {
+fuchsia_shared_library("minizip_lib") {
   visibility = [ ":*" ]
 
   output_name = "minizip"
