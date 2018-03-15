@@ -38,7 +38,14 @@ config("zlib_warnings") {
 
 shared_library("zlib") {
   output_name = "z"
+  deps = [
+    ":zlib_static",
+  ]
 
+  public_configs = [ ":zlib_config" ]
+}
+
+source_set("zlib_static") {
   sources = [
     "adler32.c",
     "compress.c",
@@ -68,6 +75,11 @@ shared_library("zlib") {
     "zutil.h",
   ]
 
+  if (!is_pic_default) {
+    # Force files to be compiled as PIC, since they're going to be included in a
+    # shared library.
+    configs += [ "//build/config:shared_library_config" ]
+  }
   configs += [ ":zlib_warnings" ]
   configs -= [ "//build/config:symbol_visibility_hidden" ]
   public_configs = [ ":zlib_config" ]
