@@ -51,6 +51,24 @@
       "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "790f287b_c4b3f3b9",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2018-04-08T22:27:12Z",
+      "side": 1,
+      "message": "Yeah, looks like it\u0027s something to do with the dart_host toolchain:\n\n[4919/12044] SOLINK dart_host_x64/libz.so\nFAILED: dart_host_x64/libz.so\n../../buildtools/linux-x64/clang/bin/clang++ -shared -stdlib\u003dlibc++ -static-libstdc++ -Wl,-Bstatic -lc++abi -Wl,-Bdynamic -Wl,-rpath\u003d\\$ORIGIN/ --sysroot\u003d/src/fuchsia/buildtools/linux-x64/sysroot -g -Og -Wl,--no-undefined -L../../buildtools/linux-x64/clang/lib -o \"dart_host_x64/libz.so\" -Wl,-soname\u003d\"libz.so\" @\"dart_host_x64/libz.so.rsp\"\n/src/fuchsia/out/debug-arm64/../../buildtools/linux-x64/clang/bin/ld.lld: error: can\u0027t create dynamic relocation R_X86_64_32 against local symbol in readonly segment; recompile object files with -fPIC\n\u003e\u003e\u003e defined in dart_host_x64/obj/third_party/zlib/zlib_static.compress.o\n\u003e\u003e\u003e referenced by compress.c:41 (../../third_party/zlib/compress.c:41)\n\u003e\u003e\u003e               dart_host_x64/obj/third_party/zlib/zlib_static.compress.o:(compress2)",
+      "parentUuid": "7dceae0d_8a18544b",
+      "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
