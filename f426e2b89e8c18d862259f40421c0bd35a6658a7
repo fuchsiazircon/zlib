@@ -87,6 +87,24 @@
       "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad7706c_af7c105a",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2018-04-09T23:00:57Z",
+      "side": 1,
+      "message": "Unfortunately, it looks like zlib is also used in a bunch of other things on the host, so this won\u0027t be fixed by just changing the dart build. If you want to do this differently, other options include manually listing \"-fPIC\" in cflags here or removing the dependency and listing all the source files in both targets.",
+      "parentUuid": "e3ca139f_31a9f00a",
+      "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
