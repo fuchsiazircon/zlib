@@ -69,6 +69,24 @@
       "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ca139f_31a9f00a",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-04-09T00:03:36Z",
+      "side": 1,
+      "message": "OK.  If that\u0027s the only problem then I think it will go away after some major Dart GN refactoring I\u0027m working on (might land this coming week if we\u0027re lucky).  In the meantime you can probably wrap the shared_library target in `if (!is_fuchsia_host)`.",
+      "parentUuid": "790f287b_c4b3f3b9",
+      "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
