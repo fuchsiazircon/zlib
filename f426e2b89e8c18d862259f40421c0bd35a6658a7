@@ -105,6 +105,24 @@
       "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a29dbed_ad0b30e8",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-04-09T23:34:42Z",
+      "side": 1,
+      "message": "You only get this error because something is trying to link the zlib static library into a shared library it\u0027s creating.  We should not be creating any shared libraries on the host.",
+      "parentUuid": "5ad7706c_af7c105a",
+      "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
