@@ -123,6 +123,24 @@
       "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf014eb6_4e630b2c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2018-04-10T00:41:13Z",
+      "side": 1,
+      "message": "No one has enforced that, so it looks like flutter_tester built for the host has a lot of dependencies on minizip and zlib, which are both shared libraries built in this file. Do you want me to change :zlib and :minizip to static libraries when is_fuchsia_host is set?",
+      "parentUuid": "2a29dbed_ad0b30e8",
+      "revId": "f426e2b89e8c18d862259f40421c0bd35a6658a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
