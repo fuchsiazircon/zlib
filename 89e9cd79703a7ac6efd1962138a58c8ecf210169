@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20b4f836_10f9a464",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-04-14T01:24:08Z",
+      "side": 1,
+      "message": "What uses zlib_static?  Why not just make this `target(default_library_type, \"zlib\")`?",
+      "revId": "89e9cd79703a7ac6efd1962138a58c8ecf210169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
