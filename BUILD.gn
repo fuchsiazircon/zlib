@@ -119,3 +119,15 @@ target(default_library_type, "minizip") {
   configs -= [ "//build/config:symbol_visibility_hidden" ]
   public_configs = [ ":zlib_config" ]
 }
+
+source_set("zfstream") {
+  sources = [
+    "contrib/iostream3/zfstream.cc",
+    "contrib/iostream3/zfstream.h",
+  ]
+
+  deps = [
+    ":zlib",
+  ]
+  public_configs = [ ":zlib_config" ]
+}
