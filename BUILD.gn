@@ -126,7 +126,11 @@ config("minizip_warnings") {
 
   if (is_clang) {
     # minizip uses `if ((a == b))` for some reason.
-    cflags += [ "-Wno-parentheses-equality" ]
+    cflags += [
+      "-Wno-parentheses-equality",
+      "-Wno-unknown-warning-option",
+      "-Wno-misleading-indentation",
+    ]
   }
 }
 
