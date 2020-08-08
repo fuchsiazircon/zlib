@@ -33,7 +33,10 @@ config("zlib_config") {
 config("zlib_warnings") {
   visibility = [ ":*" ]
 
-  cflags = [ "-Wno-implicit-function-declaration" ]
+  cflags = [
+    "-Wno-implicit-function-declaration",
+    "-Wno-conversion",
+  ]
 }
 
 # TODO(36315): Remove workaround for Rust host_toolchain
@@ -162,5 +165,6 @@ source_set("zfstream") {
   deps = [
     ":zlib",
   ]
+  configs = [ ":zlib_warnings" ]
   public_configs = [ ":zlib_config" ]
 }
