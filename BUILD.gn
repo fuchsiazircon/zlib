@@ -41,23 +41,19 @@ config("zlib_config_for_rust_host") {
   # Without `-fPIC`, we get the error:
   # > ld.lld: error: can't create dynamic relocation R_X86_64_64 against local symbol in readonly
   # > segment
-  cflags = ["-fPIC"]
+  cflags = [ "-fPIC" ]
 }
 
 if (is_fuchsia) {
   shared_library("zlib") {
     output_name = "z"
-    deps = [
-      ":zlib_static",
-    ]
+    deps = [ ":zlib_static" ]
 
     public_configs = [ ":zlib_config" ]
   }
 } else {
   group("zlib") {
-    deps = [
-      ":zlib_static",
-    ]
+    deps = [ ":zlib_static" ]
 
     public_configs = [ ":zlib_config" ]
   }
@@ -65,7 +61,10 @@ if (is_fuchsia) {
 
 template("zlib_library") {
   target(invoker.library_type, target_name) {
-    forward_variables_from(invoker, "*")
+    forward_variables_from(invoker, "*", [ "configs" ])
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
 
     if (!defined(rust_host)) {
       rust_host = false
@@ -112,11 +111,13 @@ template("zlib_library") {
 
 zlib_library("zlib_static") {
   library_type = "source_set"
+  configs = [ "//build/config:Wno-conversion" ]
 }
 
 zlib_library("zlib_for_rust_host") {
   library_type = "static_library"
   rust_host = true
+  configs = [ "//build/config:Wno-conversion" ]
 }
 
 config("minizip_warnings") {
@@ -145,9 +146,7 @@ target(default_library_type, "minizip") {
     "contrib/minizip/zip.h",
   ]
 
-  deps = [
-    ":zlib",
-  ]
+  deps = [ ":zlib" ]
   configs += [ ":minizip_warnings" ]
   configs -= [ "//build/config:symbol_visibility_hidden" ]
   public_configs = [ ":zlib_config" ]
@@ -159,8 +158,7 @@ source_set("zfstream") {
     "contrib/iostream3/zfstream.h",
   ]
 
-  deps = [
-    ":zlib",
-  ]
+  deps = [ ":zlib" ]
   public_configs = [ ":zlib_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
