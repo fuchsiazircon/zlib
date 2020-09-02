@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6b43e6c_fc2e31dd",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2020-09-02T17:30:04Z",
+      "side": 1,
+      "message": "Do we need this now that `-Wno-conversion` is in zlib_warnings config?",
+      "revId": "b8deccc075771753802435f34857b347ee5e00a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
