@@ -16,6 +16,24 @@
       "revId": "b8deccc075771753802435f34857b347ee5e00a9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2566fd3c_b6525d4c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-02T18:37:23Z",
+      "side": 1,
+      "message": "No, good catch I forgot to delete this.\nAlso the change for forwarding configs.",
+      "parentUuid": "d6b43e6c_fc2e31dd",
+      "revId": "b8deccc075771753802435f34857b347ee5e00a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
