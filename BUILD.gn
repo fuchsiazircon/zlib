@@ -158,5 +158,6 @@ source_set("zfstream") {
   ]
 
   deps = [ ":zlib" ]
+  configs += [ ":zlib_warnings" ]
   public_configs = [ ":zlib_config" ]
 }
