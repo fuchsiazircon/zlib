@@ -36,6 +36,7 @@ config("zlib_warnings") {
   cflags = [
     "-Wno-implicit-function-declaration",
     "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
   ]
 }
 
