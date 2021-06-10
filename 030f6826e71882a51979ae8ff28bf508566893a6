@@ -16,6 +16,23 @@
       "message": "I don\u0027t think the performance team has had much to do with our copy of zlib.  Taking a quick glance at its git history, +phosek@ might be or know others who are more appropriate OWNERs here.",
       "revId": "030f6826e71882a51979ae8ff28bf508566893a6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea798d0_2a44bb7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-10T19:28:56Z",
+      "side": 1,
+      "message": "Hey Petr, any thoughts on who might be a good fit for zlib owner in //third_party?",
+      "revId": "030f6826e71882a51979ae8ff28bf508566893a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
