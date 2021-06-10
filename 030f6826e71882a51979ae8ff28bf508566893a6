@@ -69,6 +69,24 @@
       "parentUuid": "90a565b9_a476f390",
       "revId": "030f6826e71882a51979ae8ff28bf508566893a6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a437a61_bb640b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2021-06-10T22:05:04Z",
+      "side": 1,
+      "message": "Yup - the users of the library should maintain it, or migrate off it if there\u0027s a better option.",
+      "parentUuid": "1e32ac33_61c94235",
+      "revId": "030f6826e71882a51979ae8ff28bf508566893a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
