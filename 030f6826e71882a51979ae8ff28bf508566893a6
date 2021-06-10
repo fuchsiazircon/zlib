@@ -51,6 +51,24 @@
       "parentUuid": "5ea798d0_2a44bb7f",
       "revId": "030f6826e71882a51979ae8ff28bf508566893a6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e32ac33_61c94235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2021-06-10T22:02:15Z",
+      "side": 1,
+      "message": "I was probably the one who originally created the repository but haven\u0027t dealt with zlib much since then. Looking through our tree, I found three use cases in Fuchsia:\n\n* garnet/trace\n* garnet/trace2json\n* src/developer/forensics/utils\n\nThere are also some uses in other third_party libraries, most notably third_party/curl which is in turn used in:\n\n* src/developer/debug\n\nSo my guess is that the best owner would be the forensics and performance team as the users of zlib.\n\nRelated question is whether we could replace those those uses zlib with alternatives like zstd?",
+      "parentUuid": "90a565b9_a476f390",
+      "revId": "030f6826e71882a51979ae8ff28bf508566893a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
