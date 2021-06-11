@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529b0e18_bb85616d",
+        "filename": "OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 48074
+      },
+      "writtenOn": "2021-06-11T20:12:41Z",
+      "side": 1,
+      "message": "Please also add brettw@google.com.",
+      "revId": "1aff9dda02393d4af992912c1eaf01fb8c31eb30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
