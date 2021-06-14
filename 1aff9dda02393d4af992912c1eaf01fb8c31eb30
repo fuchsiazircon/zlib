@@ -16,6 +16,24 @@
       "message": "Please also add brettw@google.com.",
       "revId": "1aff9dda02393d4af992912c1eaf01fb8c31eb30",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bf4e87_a251e20b",
+        "filename": "OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-14T14:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529b0e18_bb85616d",
+      "revId": "1aff9dda02393d4af992912c1eaf01fb8c31eb30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
