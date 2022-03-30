@@ -37,6 +37,7 @@ config("zlib_warnings") {
     "-Wno-implicit-function-declaration",
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
+    "-Wno-unused-but-set-variable",
   ]
 }
 
