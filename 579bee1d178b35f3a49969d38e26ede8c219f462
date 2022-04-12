@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df8bf54_7db6d486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55644
+      },
+      "writtenOn": "2022-04-12T22:31:45Z",
+      "side": 1,
+      "message": "You can do similar thing that I pointed out at fxr/668883.\nDo we have the error in zlib or minizip, or both? If it is in one of them, we can only change only that config. ",
+      "revId": "579bee1d178b35f3a49969d38e26ede8c219f462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
