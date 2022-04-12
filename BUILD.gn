@@ -37,6 +37,7 @@ config("zlib_warnings") {
     "-Wno-implicit-function-declaration",
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
+    "-Wno-strict-prototypes",
   ]
 }
 
@@ -132,6 +133,7 @@ config("minizip_warnings") {
       "-Wno-misleading-indentation",
       "-Wno-conversion",
       "-Wno-unused-but-set-variable",
+      "-Wno-strict-prototypes",
     ]
   }
 }
