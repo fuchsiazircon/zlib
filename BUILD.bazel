@@ -1,0 +1,280 @@
+# Libraries in this low-level package may not depend on libraries in packages
+# that are not low level. For more information, including how to submit
+# changes to this file, see http://www/eng/howto/build-monitors.html
+#
+# Description:
+#   zlib is a general purpose data compression library.
+
+licenses(["notice"])
+
+exports_files(["LICENSE"])
+
+ZLIB_COPTS = [
+    "-Wno-implicit-function-declaration",
+    "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
+    "-Wno-strict-prototypes",
+]
+
+# This library exposes the headers both as the google3-preferred
+# "third_party/zlib/zlib.h" as well as externally-typical <zlib.h>.
+cc_library(
+    name = "zlibonly",
+    hdrs = [
+        "zconf.h",
+        "zlib.h",
+    ],
+    copts = ZLIB_COPTS,
+    include_prefix = "third_party/zlib",
+    includes = ["."],
+    strip_include_prefix = ".",
+    visibility = ["//visibility:public"],
+    deps = [":zlibonlyimpl"],
+)
+
+# For shared libraries in google3 that do not directly link to the
+# zlib definitions. As above, exposes headers both as
+# "third_party/zlib/zlib.h" and <zlib.h>. Users must ensure that
+# definitions are provided by some other module at runtime.
+cc_library(
+    name = "zlibheaders",
+    hdrs = [
+        "zconf.h",
+        "zlib.h",
+    ],
+    include_prefix = "third_party/zlib",
+    includes = ["."],
+    strip_include_prefix = ".",
+    visibility = ["//visibility:public"],
+)
+
+# Deprecated alias for zlibonly.
+alias(
+    name = "zlibsystem",
+    actual = ":zlibonly",
+    visibility = ["//visibility:public"],
+)
+
+# Deprecated alias for zlibheaders
+alias(
+    name = "zlibheaderssystem",
+    actual = ":zlibheaders",
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "zlib",
+    srcs = [
+        "gzipheader.cc",
+        "zlibwrapper.cc",
+    ],
+    hdrs = [
+        "gzipheader.h",
+        "zlibwrapper.h",
+    ],
+    copts = ZLIB_COPTS,
+    licenses = ["unencumbered"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":zlibonly",
+        "//base",
+        "//base:basictypes",
+        "//third_party/absl/base",
+        "//third_party/absl/base:core_headers",
+        "//third_party/absl/flags:flag",
+    ],
+)
+
+# libz.so.1 is used by a vendor supplied binary running on the Encryption
+# Appliances controlling the Hardware Security Modules in the go/billing-pod.
+cc_binary(
+    name = "libz.so",
+    linkshared = 1,
+    visibility = [
+        "//third_party/Inso/v8_5_5:__pkg__",
+    ],
+    deps = [
+        ":zlibonlyimpl",
+    ],
+)
+
+cc_library(
+    name = "zlibwrapper_unittest_library",
+    testonly = 1,
+    srcs = ["zlibwrapper_unittest.cc"],
+    copts = ["$(STACK_FRAME_UNLIMITED)"],
+    data = [
+        "//third_party/zlib/testdata",
+        "//util/gtl/testdata:words",
+    ],
+    licenses = ["unencumbered"],
+    deps = [
+        ":zlib",
+        "//base",
+        "//base:googleinit",
+        "//testing/base/public:gunit_main",
+        "//third_party/absl/base:dynamic_annotations",
+        "//third_party/absl/flags:flag",
+        "//third_party/absl/random",
+        "//third_party/absl/strings",
+        "//third_party/absl/strings:str_format",
+        "//third_party/absl/time",
+        "//util/random:acmrandom",
+    ],
+)
+
+cc_test(
+    name = "zlibwrapper_unittest",
+    size = "large",
+    licenses = ["unencumbered"],
+    shard_count = 4,
+    tags = ["no_qemu_user_mode"],
+    deps = [":zlibwrapper_unittest_library"],
+)
+
+cc_test(
+    name = "gzipheader_unittest",
+    srcs = ["gzipheader_unittest.cc"],
+    licenses = ["unencumbered"],
+    deps = [
+        "//base",
+        "//testing/base/public:gunit_main",
+        "//third_party/absl/random",
+        "//third_party/absl/strings",
+        "//third_party/absl/strings:str_format",
+        "//third_party/zlib",
+        "//util/random:acmrandom",
+    ],
+)
+
+cc_test(
+    name = "gzio_test",
+    size = "medium",
+    srcs = ["gzio_unittest.cc"],
+    data = ["//third_party/zlib/testdata"],
+    licenses = ["unencumbered"],
+    deps = [
+        "//base",
+        "//testing/base/public:gunit_main",
+        "//third_party/zlib:zlibonly",
+    ],
+)
+
+cc_test(
+    name = "round_trip_test",
+    size = "large",
+    srcs = ["round_trip_test.cc"],
+    data = [
+        "//third_party/zippy:testdata",
+    ],
+    licenses = ["unencumbered"],
+    deps = [
+        "//base",
+        "//devtools/build/runtime:get_runfiles_dir",
+        "//testing/base/public:gunit_main",
+        "//third_party/absl/random",
+        "//third_party/zlib:zlibonly",
+        "//util/random:acmrandom",
+    ],
+)
+
+cc_test(
+    name = "adler32_combine_test",
+    srcs = ["adler32_combine_test.cc"],
+    licenses = ["unencumbered"],
+    deps = [
+        ":zlibonly",
+        "//base",
+        "//base:basictypes",
+        "//testing/base/public:gunit_main",
+        "//third_party/absl/flags:flag",
+        "//third_party/absl/random",
+        "//util/random:acmrandom",
+    ],
+)
+
+# If you add or remove source files from this list, you should make the
+# same change in zlib.gyp.
+ZLIB_SOURCES = [
+    "adler32.c",
+    "compress.c",
+    "crc32.c",
+    "deflate.c",
+    "gzclose.c",
+    "gzlib.c",
+    "gzread.c",
+    "gzwrite.c",
+    "infback.c",
+    "inffast.c",
+    "inftrees.c",
+    "trees.c",
+    "uncompr.c",
+    "zutil.c",
+] + select({
+    # "//tools/target_cpu:k8": glob([
+    #     "src/contrib/optimizations/*.c",
+    # ]),
+    # "//tools/target_cpu:haswell": glob([
+    #     "src/contrib/optimizations/*.c",
+    # ]),
+    "//build/bazel/platforms/arch:arm64": glob([
+        "src/contrib/optimizations/*.c",
+    ]),
+    "//conditions:default": ["inflate.c"],
+})
+
+ZLIB_HEADERS = glob(
+    [
+        "*.h",
+        "contrib/optimizations/*.h",
+    ],
+)
+
+ZLIB_DEFINES = ["ZLIB_IMPLEMENTATION"]
+
+cc_library(
+    name = "zlibonlyimpl",
+    srcs = ZLIB_SOURCES,
+    copts = [
+        "-Wno-implicit-function-declaration",
+    ] + ZLIB_COPTS,
+    includes = ["."],
+    local_defines = ZLIB_DEFINES,
+    deps = [":zlibonly_internal_hdrs"],
+)
+
+cc_library(
+    name = "zlibonly_internal_hdrs",
+    textual_hdrs = ZLIB_HEADERS,
+    visibility = ["//visibility:private"],
+)
+
+# TODO(b/195575816): Remove the version number from all build target names.
+cc_library(
+    name = "noasm_zlibonly_v1_2_11",
+    srcs = ZLIB_SOURCES,
+    copts = [
+        "-Wno-implicit-function-declaration",
+    ] + ZLIB_COPTS,
+    includes = ["."],
+    local_defines = ZLIB_DEFINES,
+    textual_hdrs = ["zlib.h"],
+    visibility = ["//visibility:public"],
+    deps = ["zlibonly_internal_hdrs"],
+)
+
+# Build rules to create a fileset of ZLIB headers for using with configure
+# scripts used outside of google3.
+filegroup(
+    name = "zlib_headers_fg",
+    srcs = glob(["*.h"]),
+)
+
+# These targets should only be used by clients that have a need to depend upon
+# the zlib headers from targets other than a cc_{library,binary,test} rule,
+# such as a genrule that invokes a C compiler.
+filegroup(
+    name = "headers",
+    srcs = glob(["*.h"]),
+    visibility = ["//visibility:public"],
+)
