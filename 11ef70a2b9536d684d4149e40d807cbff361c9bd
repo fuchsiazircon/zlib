@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d12ac63_258c2a03",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 37018
+      },
+      "writtenOn": "2022-12-05T11:00:13Z",
+      "side": 1,
+      "message": "nit: turn this into a docstring to avoid buildifier warnings.",
+      "revId": "11ef70a2b9536d684d4149e40d807cbff361c9bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
