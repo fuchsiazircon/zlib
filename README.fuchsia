@@ -5,3 +5,6 @@ Upstream Git: https://github.com/madler/zlib
 Description:
 
 zlib compression and decompression library.
+
+Modifications:
+- Added BUILD.bazel
