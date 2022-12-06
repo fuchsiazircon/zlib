@@ -16,6 +16,24 @@
       "message": "nit: turn this into a docstring to avoid buildifier warnings.",
       "revId": "11ef70a2b9536d684d4149e40d807cbff361c9bd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf90c612_a4acf1d9",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2022-12-06T10:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d12ac63_258c2a03",
+      "revId": "11ef70a2b9536d684d4149e40d807cbff361c9bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
