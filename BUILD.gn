@@ -46,7 +46,12 @@ config("zlib_config_for_rust_host") {
   # Without `-fPIC`, we get the error:
   # > ld.lld: error: can't create dynamic relocation R_X86_64_64 against local symbol in readonly
   # > segment
-  cflags = [ "-fPIC" ]
+  cflags = [
+    "-fPIC",
+
+    # TODO(https://fxbug.dev/321109569): Remove once the build issue in zlib is resolved.
+    "-fno-define-target-os-macros",
+  ]
 }
 
 if (is_fuchsia) {
