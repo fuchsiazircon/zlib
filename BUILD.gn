@@ -41,6 +41,13 @@ config("zlib_warnings") {
   ]
 }
 
+# TODO(https://fxbug.dev/321109569): Remove once the build issue in zlib is resolved.
+config("zlib_mac_config") {
+  if (host_os == "mac") {
+    cflags = [ "-fno-define-target-os-macros" ]
+  }
+}
+
 # TODO(36315): Remove workaround for Rust host_toolchain
 config("zlib_config_for_rust_host") {
   # Without `-fPIC`, we get the error:
@@ -101,7 +108,10 @@ template("zlib_library") {
       "zutil.h",
     ]
 
-    configs += [ ":zlib_warnings" ]
+    configs += [
+      ":zlib_warnings",
+      ":zlib_mac_config",
+    ]
     configs -= [ "//build/config:symbol_visibility_hidden" ]
 
     public_configs = [ ":zlib_config" ]
